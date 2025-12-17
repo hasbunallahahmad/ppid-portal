@@ -34,7 +34,12 @@ class Category extends Model
 
     public function ppidPosts()
     {
-        return $this->belongsToMany(PpidPost::class, 'post_category');
+        return $this->belongsToMany(
+            PpidPost::class,
+            'ppid_post_category',
+            'category_id',
+            'ppid_post_id'
+        );
     }
 
     public function news()

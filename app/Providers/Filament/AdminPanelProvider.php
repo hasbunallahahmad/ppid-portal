@@ -34,6 +34,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->topbar(false)
+            ->maxContentWidth('full')
             ->colors([
                 'primary' => Color::Default,
             ])
@@ -78,6 +79,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             // ->databaseNotifications()
             // ->databaseNotificationsPolling('30s')
-            ->sidebarCollapsibleOnDesktop();
+            ->sidebarCollapsibleOnDesktop()
+            ->sidebarFullyCollapsibleOnDesktop();
     }
 }

@@ -47,8 +47,7 @@ class PpidPostForm
                                 'serta_merta' => 'Serta Merta',
                             ])
                             ->native(false),
-                    ])
-                    ->columns(2),
+                    ]),
 
                 Section::make('Konten')
                     ->schema([
@@ -73,8 +72,7 @@ class PpidPostForm
                                 'redo',
                                 'strike',
                                 'undo',
-                            ])
-                            ->columnSpanFull(),
+                            ]),
                     ]),
                 Section::make('Metadata')
                     ->schema([
@@ -102,7 +100,7 @@ class PpidPostForm
                             ->label('Jumlah Pengunjung')
                             ->numeric()
                             ->default(0),
-                    ])->columns(2),
+                    ]),
             ]);
     }
 }

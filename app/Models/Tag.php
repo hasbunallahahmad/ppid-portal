@@ -12,7 +12,12 @@ class Tag extends Model
 
     public function ppidPosts()
     {
-        return $this->belongsToMany(PpidPost::class, 'post_tag');
+        return $this->belongsToMany(
+            PpidPost::class,
+            'ppid_post_tag',
+            'tag_id',
+            'ppid_post_id'
+        );
     }
 
     public function news()

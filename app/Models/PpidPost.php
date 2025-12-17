@@ -44,11 +44,11 @@ class PpidPost extends Model
     }
     public function categories()
     {
-        return $this->belongsToMany(Category::class, 'post_category');
+        return $this->belongsToMany(Category::class, 'ppid_post_category');
     }
     public function tags()
     {
-        return $this->belongsToMany(Tag::class, 'post_tag');
+        return $this->belongsToMany(Tag::class, 'ppid_post_tag');
     }
     public function accessibilityContent()
     {
