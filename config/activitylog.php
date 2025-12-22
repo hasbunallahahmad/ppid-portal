@@ -35,7 +35,7 @@ return [
      * It should implement the Spatie\Activitylog\Contracts\Activity interface
      * and extend Illuminate\Database\Eloquent\Model.
      */
-    'activity_model' => \Spatie\Activitylog\Models\Activity::class,
+    'activity_model' => \App\Models\ActivityLog::class,
 
     /*
      * This is the name of the table that will be created by the migration and
@@ -49,4 +49,22 @@ return [
      * Laravel's database.default will be used instead.
      */
     'database_connection' => env('ACTIVITY_LOGGER_DB_CONNECTION'),
+
+    /*
+     *Custom Log System
+     */
+    'custom_log_names' => [
+        'users' => 'Manajemen User',
+        'ppid_posts' => 'Informasi PPID',
+        'procurement' => 'Pengadaan Barang/Jasa',
+        'budget' => 'Transparansi Anggaran',
+        'news' => 'Berita & Media',
+        'information_requests' => 'Permohonan Informasi',
+        'letters' => 'Surat Menyurat',
+        'events' => 'Agenda Kegiatan',
+        'organizational' => 'Struktur Organisasi',
+        'whatsapp' => 'Integrasi WhatsApp',
+        'accessibility' => 'Aksesibilitas',
+        'settings' => 'Pengaturan Sistem',
+    ],
 ];
