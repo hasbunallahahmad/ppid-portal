@@ -70,10 +70,12 @@
                                     </span>
                                 </div>
                                 <h5 class="card-title">{{ $info->title }}</h5>
-                                <p class="card-text flex-grow-1">{{ Str::limit($info->excerpt ?? $info->content, 100) }}</p>
+                                <p class="card-text grow">
+                                    {{ Str::limit(strip_tags(clean($info->excerpt ?? $info->content, 'richtext')), 100) }}
+                                </p>
                                 <div class="d-flex gap-2">
                                     <a href="{{ route('public.information.show', [$type, $info->slug]) }}"
-                                        class="btn btn-primary btn-sm flex-grow-1">
+                                        class="btn btn-primary btn-sm grow">
                                         <i class="bi bi-eye"></i> Lihat
                                     </a>
                                     @if ($info->attachment_path)

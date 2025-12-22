@@ -47,7 +47,8 @@ class PpidPostForm
                                 'serta_merta' => 'Serta Merta',
                             ])
                             ->native(false),
-                    ]),
+                    ])
+                    ->columnSpanFull(),
 
                 Section::make('Konten')
                     ->schema([
@@ -59,20 +60,42 @@ class PpidPostForm
                             ->label('Konten')
                             ->required()
                             ->fileAttachmentsDirectory('ppid-posts')
+                            ->floatingToolbars([
+                                'paragraph' => [
+                                    'bold',
+                                    'italic',
+                                    'underline',
+                                    'strike',
+                                    'subscript',
+                                    'superscript',
+                                ],
+                                'heading' => [
+                                    'h1',
+                                    'h2',
+                                    'h3',
+                                ],
+                                'table' => [
+                                    'tableAddColumnBefore',
+                                    'tableAddColumnAfter',
+                                    'tableDeleteColumn',
+                                    'tableAddRowBefore',
+                                    'tableAddRowAfter',
+                                    'tableDeleteRow',
+                                    'tableMergeCells',
+                                    'tableSplitCell',
+                                    'tableToggleHeaderRow',
+                                    'tableToggleHeaderCell',
+                                    'tableDelete',
+                                ],
+                            ])
                             ->toolbarButtons([
-                                'blockquote',
-                                'bold',
-                                'bulletList',
-                                'codeBlock',
-                                'h2',
-                                'h3',
-                                'italic',
-                                'link',
-                                'orderedList',
-                                'redo',
-                                'strike',
-                                'undo',
-                            ]),
+                                ['bold', 'italic', 'underline', 'strike', 'subscript', 'superscript', 'grid', 'link'],
+                                ['h2', 'h3', 'alignStart', 'alignCenter', 'alignEnd'],
+                                ['blockquote', 'codeBlock', 'bulletList', 'orderedList'],
+                                ['table', 'attachFiles'],
+                                ['undo', 'redo'],
+                            ])
+                            ->columnSpanFull(),
                     ]),
                 Section::make('Metadata')
                     ->schema([
@@ -99,6 +122,7 @@ class PpidPostForm
                         TextInput::make('views_count')
                             ->label('Jumlah Pengunjung')
                             ->numeric()
+                            ->disabled()
                             ->default(0),
                     ]),
             ]);

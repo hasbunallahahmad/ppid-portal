@@ -36,7 +36,7 @@
 
                     <!-- Article Content -->
                     <div class="article-content fs-5 lh-lg">
-                        {!! nl2br(e($news->content)) !!}
+                        {!! clean($news->content, 'richtext') !!}
                     </div>
 
                     @if ($news->external_url)
@@ -93,7 +93,9 @@
                                             </div>
                                             <h5 class="card-title">{{ Str::limit($relatedItem->title, 50) }}</h5>
                                             <p class="card-text grow">
-                                                {{ Str::limit($relatedItem->excerpt ?? $relatedItem->content, 80) }}</p>
+                                                {{ Str::limit(strip_tags(clean($relatedItem->excerpt ?? $relatedItem->content, 'richtext')), 80) }}
+                                            </p>
+                                            </p>
                                             <a href="{{ route('public.news.show', $relatedItem->slug) }}"
                                                 class="btn btn-primary btn-sm align-self-start">
                                                 Baca Selengkapnya

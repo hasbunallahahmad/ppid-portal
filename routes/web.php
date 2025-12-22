@@ -2,9 +2,13 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\UserLandingPageController;
 
 // Public Routes
 Route::get('/', [PublicController::class, 'index'])->name('public.landing');
+
+// User Landing Pages
+Route::get('/pengguna/{slug}', [UserLandingPageController::class, 'show'])->name('public.user.landing');
 
 // Berita
 Route::get('/berita', [PublicController::class, 'news'])->name('public.news.index');

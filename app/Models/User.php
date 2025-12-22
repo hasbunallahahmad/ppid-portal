@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Andreia\FilamentUiSwitcher\Models\Traits\HasUiPreferences;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Observers\UserObserver;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class User extends Authenticatable
 {
@@ -68,5 +70,22 @@ class User extends Authenticatable
     public function accessibilitySetting()
     {
         return $this->hasOne(AccessibilitySetting::class);
+    }
+
+    /**
+     * Get the landing page for this user
+     */
+    public function landingPage(): HasOne
+    {
+        return $this->hasOne(UserLandingPage::class);
+    }
+
+    /**
+     * Boot method to register observers
+     */
+    protected static function boot()
+    {
+        parent::boot();
+        static::observe(UserObserver::class);
     }
 }

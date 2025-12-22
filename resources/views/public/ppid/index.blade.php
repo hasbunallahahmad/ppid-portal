@@ -45,7 +45,7 @@
                 @foreach ($ppidPosts as $post)
                     <div class="col-md-6 col-lg-4">
                         <div class="card h-100 d-flex flex-column">
-                            <div class="card-body d-flex flex-column flex-grow-1">
+                            <div class="card-body d-flex flex-column grow">
                                 @if ($post->category)
                                     <div class="mb-3">
                                         <span class="badge badge-custom">{{ $post->category }}</span>
@@ -59,12 +59,14 @@
                                     </span>
                                 </div>
                                 <h5 class="card-title">{{ $post->title }}</h5>
-                                <p class="card-text flex-grow-1">{{ Str::limit($post->excerpt ?? $post->content, 150) }}</p>
+                                <p class="card-text grow">
+                                    {{ Str::limit(strip_tags(clean($post->excerpt ?? $post->content, 'richtext')), 150) }}
+                                </p>
                             </div>
                             <div class="card-footer bg-transparent border-top">
                                 <div class="d-flex gap-2">
                                     <a href="{{ route('public.ppid.show', $post->slug) }}"
-                                        class="btn btn-primary btn-sm flex-grow-1">
+                                        class="btn btn-primary btn-sm grow">
                                         <i class="bi bi-eye"></i> Lihat
                                     </a>
                                     @if ($post->attachment_path)

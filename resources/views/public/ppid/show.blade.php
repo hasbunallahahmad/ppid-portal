@@ -30,8 +30,8 @@
                     <hr>
 
                     <!-- Article Content -->
-                    <div class="article-content fs-5 lh-lg">
-                        {!! nl2br(e($ppidPost->content)) !!}
+                    <div class="article-content fs-5 lh-lg prose prose-sm md:prose-base max-w-none">
+                        {!! clean($ppidPost->content, 'richtext') !!}
                     </div>
 
                     <!-- Attachment Download -->
@@ -87,7 +87,8 @@
                                             </div>
                                             <h5 class="card-title">{{ Str::limit($relatedPost->title, 50) }}</h5>
                                             <p class="card-text grow">
-                                                {{ Str::limit($relatedPost->excerpt ?? $relatedPost->content, 80) }}</p>
+                                                {{ Str::limit(strip_tags(clean($relatedPost->excerpt ?? $relatedPost->content, 'richtext')), 80) }}
+                                            </p>
                                             <div>
                                                 <a href="{{ route('public.ppid.show', $relatedPost->slug) }}"
                                                     class="btn btn-primary btn-sm">

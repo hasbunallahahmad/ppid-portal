@@ -28,8 +28,8 @@
                     <hr>
 
                     <!-- Article Content -->
-                    <div class="article-content fs-5 lh-lg">
-                        {!! nl2br(e($ppidPost->content)) !!}
+                    <div class="article-content fs-5 lh-lg prose prose-sm md:prose-base max-w-none">
+                        {!! clean($ppidPost->content, 'richtext') !!}
                     </div>
 
                     <!-- Attachment Download -->
@@ -80,8 +80,10 @@
                                                 {{ $relatedPost->published_at->format('d M Y') }}
                                             </div>
                                             <h5 class="card-title">{{ Str::limit($relatedPost->title, 50) }}</h5>
-                                            <p class="card-text flex-grow-1">
-                                                {{ Str::limit($relatedPost->excerpt ?? $relatedPost->content, 80) }}</p>
+                                            <p class="card-text grow">
+                                                {{ Str::limit(strip_tags(clean($relatedPost->excerpt ?? $relatedPost->content, 'richtext')), 80) }}
+                                            </p>
+                                            </p>
                                             <a href="{{ route('public.information.show', [$type, $relatedPost->slug]) }}"
                                                 class="btn btn-primary btn-sm">
                                                 Lihat Selengkapnya

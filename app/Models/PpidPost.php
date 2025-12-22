@@ -85,4 +85,11 @@ class PpidPost extends Model
     {
         $this->increment('views_count');
     }
+
+    public function setContentAttribute($value)
+    {
+        $clean = preg_replace('/\[file name\]:.*?\[file content end\]/s', '', $value);
+        // Use the 'richtext' purifier settings so tables and other RTE tags are preserved
+        $this->attributes['content'] = trim(clean($clean, 'richtext'));
+    }
 }

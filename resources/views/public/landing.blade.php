@@ -68,7 +68,8 @@
                                         {{ $news->published_at->format('d M Y') }}
                                     </div>
                                     <h5 class="card-title">{{ Str::limit($news->title, 50) }}</h5>
-                                    <p class="card-text grow">{{ Str::limit($news->excerpt ?? $news->content, 80) }}
+                                    <p class="card-text grow">
+                                        {{ Str::limit(strip_tags(clean($news->excerpt ?? $news->content, 'richtext')), 80) }}
                                     </p>
                                     <a href="{{ route('public.news.show', $news->slug) }}"
                                         class="btn btn-primary btn-sm align-self-start">Baca Selengkapnya</a>
@@ -176,7 +177,8 @@
                                         {{ $info->published_at->format('d M Y') }}
                                     </div>
                                     <h5 class="card-title">{{ Str::limit($info->title, 50) }}</h5>
-                                    <p class="card-text grow">{{ Str::limit($info->excerpt ?? $info->content, 80) }}
+                                    <p class="card-text grow">
+                                        {{ Str::limit(strip_tags(clean($info->excerpt ?? $info->content, 'richtext')), 80) }}
                                     </p>
                                     <div class="d-flex gap-2">
                                         <a href="{{ route('public.information.show', [$info->category, $info->slug]) }}"

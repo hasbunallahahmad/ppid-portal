@@ -49,7 +49,9 @@
                                     </span>
                                 </div>
                                 <h5 class="card-title">{{ $news->title }}</h5>
-                                <p class="card-text flex-grow-1">{{ Str::limit($news->excerpt ?? $news->content, 150) }}</p>
+                                <p class="card-text grow">
+                                    {{ Str::limit(strip_tags(clean($news->excerpt ?? $news->content, 'richtext')), 150) }}
+                                </p>
                                 <a href="{{ route('public.news.show', $news->slug) }}"
                                     class="btn btn-primary btn-sm align-self-start">
                                     Baca Selengkapnya
